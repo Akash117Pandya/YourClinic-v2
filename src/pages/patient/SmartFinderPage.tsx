@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { mockDoctors, SPECIALTY_MAP, URGENT_KEYWORDS } from '../../data/mockData';
 import { PageHeader } from '../../components/ui/PageHeader';

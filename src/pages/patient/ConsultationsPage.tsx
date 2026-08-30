@@ -5,7 +5,7 @@ import { mockDoctors } from '../../data/mockData';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Badge } from '../../components/ui/Avatar';
 import { DoctorImage } from '../../components/ui/DoctorImage';
-import { Calendar, Clock, Video, MapPin, ChevronRight, FileText, MessageSquare, ArrowRight } from 'lucide-react';
+import { Calendar, Clock, Video, MapPin, ChevronRight, ArrowRight } from 'lucide-react';
 
 const TABS = ['Upcoming', 'Today', 'Completed', 'Cancelled'] as const;
 

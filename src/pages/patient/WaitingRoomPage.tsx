@@ -25,7 +25,6 @@ export function WaitingRoomPage() {
     internet: 'checking' as 'checking' | 'ready' | 'problem',
   });
   const [doctorReady, setDoctorReady] = useState(false);
-  const [allReady, setAllReady] = useState(false);
 
   // Simulate readiness checks
   useEffect(() => {
@@ -35,7 +34,6 @@ export function WaitingRoomPage() {
         setChecks(prev => ({ ...prev, [item]: 'ready' }));
       }, 800 + i * 600);
     });
-    setTimeout(() => setAllReady(true), 3500);
     // Simulate doctor joining
     setTimeout(() => setDoctorReady(true), 5000);
   }, []);

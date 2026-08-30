@@ -5,8 +5,8 @@ import { useToast } from '../../contexts/ToastContext';
 import { Modal } from '../../components/ui/Modal';
 import { VerifiedBadge, Badge } from '../../components/ui/Avatar';
 import { DoctorImage } from '../../components/ui/DoctorImage';
-import { Calendar, Clock, Video, MapPin, ArrowLeft, FileText, MessageSquare, AlertTriangle, X } from 'lucide-react';
-import { isPastDate, isToday, isPastTime, filterAvailableSlots, getTodayString } from '../../utils/dateUtils';
+import { Calendar, Clock, Video, MapPin, ArrowLeft, FileText, MessageSquare, AlertTriangle } from 'lucide-react';
+import { isPastDate, isToday, isPastTime, getTodayString } from '../../utils/dateUtils';
 
 const TIME_SLOTS = ['09:00 AM','09:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','02:00 PM','02:30 PM','03:00 PM','03:30 PM','04:00 PM','04:30 PM'];
 const UNAVAILABLE_SLOTS = ['10:00 AM', '02:30 PM', '04:00 PM'];
@@ -42,10 +42,6 @@ export function AppointmentDetailsPage() {
   const todayStr = getTodayString();
   const calDays = generateCalendarDays(calYear, calMonth);
   const monthName = new Date(calYear, calMonth).toLocaleString('en-IN', { month: 'long', year: 'numeric' });
-
-  const availableRescheduleSlots = rescheduleDate
-    ? filterAvailableSlots(TIME_SLOTS, rescheduleDate, UNAVAILABLE_SLOTS)
-    : TIME_SLOTS;
 
   const handleReschedule = () => {
     if (!rescheduleDate || !rescheduleTime) {
@@ -145,7 +141,7 @@ export function AppointmentDetailsPage() {
             <div className="bg-white dark:bg-[var(--bg-secondary)] rounded-xl border border-slate-100 dark:border-[var(--border-color)] shadow-sm p-5">
               <h3 className="font-bold text-slate-900 dark:text-white mb-2">Consultation Notes</h3>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{apt.notes}</p>
-              {apt.followUp && <div className="mt-3"><Badge variant="warning">Follow-up: {apt.followUp}</Badge></div>}
+              {apt.followUp && <div className="mt-3"><Badge variant="warning">Follow-up: {apt.followUp.date || 'Scheduled'}{apt.followUp.time ? ` at ${apt.followUp.time}` : ''}</Badge></div>}
             </div>
           )}
         </div>
@@ -187,7 +183,7 @@ export function AppointmentDetailsPage() {
       </div>
 
       {/* Reschedule Modal */}
-      <Modal isOpen={showReschedule} onClose={() => setShowReschedule(false)} title="Reschedule Appointment">
+      <Modal open={showReschedule} onClose={() => setShowReschedule(false)} title="Reschedule Appointment">
         <div className="space-y-4">
           <p className="text-sm text-slate-500 dark:text-slate-400">Select a new date and time for your appointment with {apt.doctorName}.</p>
 
@@ -279,7 +275,7 @@ export function AppointmentDetailsPage() {
       </Modal>
 
       {/* Cancel Confirmation Modal */}
-      <Modal isOpen={showCancel} onClose={() => setShowCancel(false)} title="Cancel Appointment">
+      <Modal open={showCancel} onClose={() => setShowCancel(false)} title="Cancel Appointment">
         <div className="space-y-4">
           <p className="text-sm text-slate-600 dark:text-slate-300">Are you sure you want to cancel this appointment?</p>
           <div className="bg-slate-50 dark:bg-[var(--bg-tertiary)] rounded-lg p-3 text-sm space-y-1">

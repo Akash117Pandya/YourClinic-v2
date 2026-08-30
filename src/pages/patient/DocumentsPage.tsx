@@ -3,7 +3,7 @@ import { mockDocuments } from '../../data/mockData';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Modal } from '../../components/ui/Modal';
 import { useToast } from '../../contexts/ToastContext';
-import { Search, Upload, FileText, Eye, Trash2, Filter, X } from 'lucide-react';
+import { Search, Upload, FileText, Eye, Trash2 } from 'lucide-react';
 
 const CATEGORIES = ['All', 'Lab Reports', 'Prescriptions', 'X-Rays', 'MRI / CT', 'Medical History', 'Other'];
 
@@ -25,7 +25,7 @@ export function DocumentsPage() {
     setShowUpload(false);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = (_id: string) => {
     addToast('Document deleted');
   };
 

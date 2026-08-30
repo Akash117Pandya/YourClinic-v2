@@ -1,6 +1,5 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import type { Role, User } from '../types';
-import { mockPatients } from '../data/mockData';
 
 interface AuthState {
   user: User | null;

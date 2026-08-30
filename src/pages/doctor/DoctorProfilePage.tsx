@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
-import { Avatar, Badge } from '../../components/ui/Avatar';
+import { Avatar } from '../../components/ui/Avatar';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Save, ShieldCheck, Clock } from 'lucide-react';
 

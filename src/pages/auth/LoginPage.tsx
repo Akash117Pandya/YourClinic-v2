@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
-import { Eye, EyeOff, ArrowRight, Stethoscope, Shield, Clock, Users, Heart } from 'lucide-react';
+import { Eye, EyeOff, ArrowRight, Stethoscope } from 'lucide-react';
 
 export function LoginPage() {
   const [userId, setUserId] = useState('');

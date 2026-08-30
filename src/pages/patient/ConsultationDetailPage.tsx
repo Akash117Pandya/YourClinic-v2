@@ -1,13 +1,12 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useApp } from '../../contexts/AppContext';
 import { mockDoctors } from '../../data/mockData';
-import { PageHeader } from '../../components/ui/PageHeader';
 import { Badge } from '../../components/ui/Avatar';
 import { DoctorImage } from '../../components/ui/DoctorImage';
 import { Modal } from '../../components/ui/Modal';
 import {
-  Calendar, Clock, Video, MapPin, ArrowLeft, FileText, MessageSquare,
-  CheckCircle, AlertCircle, Pill, FlaskConical, ClipboardList, ChevronRight,
+  Calendar, Clock, Video, MapPin, ArrowLeft, FileText,
+  CheckCircle, AlertCircle, Pill, FlaskConical, ClipboardList,
   Stethoscope, ShieldCheck
 } from 'lucide-react';
 import { useState } from 'react';
@@ -31,11 +30,10 @@ export function ConsultationDetailPage() {
   const doctor = mockDoctors.find(d => d.id === apt.doctorId);
   const isCompleted = apt.status === 'completed';
   const isToday = apt.status === 'today';
-  const isUpcoming = apt.status === 'upcoming';
-
   // Find related documents
-  const relatedDocs = apt.documents
-    ? documents.filter(d => apt.documents.includes(d.name))
+  const aptDocs = apt.documents;
+  const relatedDocs = (aptDocs && aptDocs.length > 0)
+    ? documents.filter(d => aptDocs.includes(d.name))
     : [];
 
   // Timeline events

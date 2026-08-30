@@ -4,7 +4,7 @@ import type {
   Appointment, MedicalDocument, Consultation, Notification, HealthBriefing,
   HealthTimelineEvent, Medication, MedicationReminder, FamilyMember, ActivityFeedItem,
   FollowUp, PostConsultationData, DocumentShare, WaitingRoomState, DataMode, AppLanguage,
-  ConsultationNote, ReadinessCheck,
+  ConsultationNote,
 } from '../types';
 import {
   mockAppointments, mockDocuments, mockConsultations, mockNotifications,

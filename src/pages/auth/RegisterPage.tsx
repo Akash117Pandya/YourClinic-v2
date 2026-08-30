@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
-import { Eye, EyeOff, ArrowRight, ArrowLeft, User, Stethoscope, Upload, Check } from 'lucide-react';
+import { Eye, EyeOff, ArrowRight, ArrowLeft, Stethoscope, Upload, Clock } from 'lucide-react';
 
 type Step = 'credentials' | 'role' | 'patient-form' | 'doctor-form';
 

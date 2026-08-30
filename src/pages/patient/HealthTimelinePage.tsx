@@ -4,7 +4,7 @@ import { useApp } from '../../contexts/AppContext';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Badge } from '../../components/ui/Avatar';
 import { Modal } from '../../components/ui/Modal';
-import { Calendar, FileText, Pill, Clock, Plus, Minus, AlertCircle, CheckCircle, UserPlus, Stethoscope, TestTube, Share2 } from 'lucide-react';
+import { Calendar, FileText, Pill, Clock, Minus, AlertCircle, Stethoscope, TestTube, Share2 } from 'lucide-react';
 
 const typeConfig: Record<string, { icon: React.ReactNode; color: string; badge: string }> = {
   consultation: { icon: <Stethoscope size={16} />, color: 'bg-blue-500', badge: 'blue' },
@@ -21,7 +21,7 @@ const typeConfig: Record<string, { icon: React.ReactNode; color: string; badge: 
 };
 
 export function HealthTimelinePage() {
-  const { timeline, appointments, documents, consultations } = useApp();
+  const { timeline } = useApp();
   const navigate = useNavigate();
   const [selectedEvent, setSelectedEvent] = useState<typeof timeline[0] | null>(null);
 
@@ -53,7 +53,7 @@ export function HealthTimelinePage() {
         <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-slate-200" />
 
         <div className="space-y-1">
-          {timeline.map((event, i) => {
+          {timeline.map((event) => {
             const config = typeConfig[event.type] || typeConfig.consultation;
             return (
               <div key={event.id} className="relative flex gap-4 pl-0 cursor-pointer group" onClick={() => handleEventClick(event)}>

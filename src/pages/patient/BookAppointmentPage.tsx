@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { mockDoctors } from '../../data/mockData';
 import { useApp } from '../../contexts/AppContext';
 import { useToast } from '../../contexts/ToastContext';
-import { PageHeader, Steps } from '../../components/ui/PageHeader';
+import { Steps } from '../../components/ui/PageHeader';
 import { VerifiedBadge } from '../../components/ui/Avatar';
 import { DoctorImage } from '../../components/ui/DoctorImage';
 import { ArrowLeft, ArrowRight, CheckCircle, Calendar, Clock, Video, MapPin, AlertTriangle } from 'lucide-react';

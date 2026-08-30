@@ -4,8 +4,7 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import { Avatar, Badge } from '../../components/ui/Avatar';
 import { Modal } from '../../components/ui/Modal';
 import { useToast } from '../../contexts/ToastContext';
-import { Users, Plus, Calendar, FileText, MessageSquare, Pill, ChevronRight } from 'lucide-react';
-import type { FamilyMember } from '../../types';
+import { Users, Plus, Calendar, FileText, MessageSquare, Pill } from 'lucide-react';
 
 const avatarColors = ['blue', 'teal', 'rose', 'amber', 'purple', 'green'] as const;
 

@@ -4,7 +4,6 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useApp } from '../../contexts/AppContext';
 import { DaySelector } from '../../components/ui/PageHeader';
 import { DoctorImage } from '../../components/ui/DoctorImage';
-import { Modal } from '../../components/ui/Modal';
 import { mockDoctors } from '../../data/mockData';
 import {
   Calendar, Search, FileText, Clock, ChevronRight, Video, MapPin, Activity, Pill, Heart,

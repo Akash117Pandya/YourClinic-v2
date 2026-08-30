@@ -1,14 +1,11 @@
 import { useApp } from '../../contexts/AppContext';
 import { useTheme } from '../../contexts/ThemeContext';
-import { useAuth } from '../../contexts/AuthContext';
 import { PageHeader } from '../../components/ui/PageHeader';
-import { Globe, Wifi, Sun, Moon, User, Shield, Bell } from 'lucide-react';
+import { Globe, Wifi, Sun, Moon, Shield, Bell } from 'lucide-react';
 
 export function SettingsPage() {
   const { dataMode, setDataMode, language, setLanguage } = useApp();
   const { darkMode, toggleDarkMode } = useTheme();
-  const { user } = useAuth();
-
   return (
     <div className="animate-fade-in max-w-2xl">
       <PageHeader title="Settings" subtitle="Manage your preferences" />

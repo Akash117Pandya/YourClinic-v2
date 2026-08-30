@@ -4,7 +4,7 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import { Badge } from '../../components/ui/Avatar';
 import { Modal } from '../../components/ui/Modal';
 import { useToast } from '../../contexts/ToastContext';
-import { Pill, Clock, CheckCircle, XCircle, Timer, AlertCircle, Calendar, User } from 'lucide-react';
+import { Pill, Clock, CheckCircle, XCircle } from 'lucide-react';
 
 export function MedicationsPage() {
   const { medications, medicationReminders, updateMedicationReminder } = useApp();

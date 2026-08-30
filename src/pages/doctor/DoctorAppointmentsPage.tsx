@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PageHeader } from '../../components/ui/PageHeader';
-import { Badge } from '../../components/ui/Avatar';
-import { Avatar } from '../../components/ui/Avatar';
-import { Modal } from '../../components/ui/Modal';
-import { useToast } from '../../contexts/ToastContext';
+import { Badge, Avatar } from '../../components/ui/Avatar';
 import { Calendar, Clock, Video, MapPin, ChevronRight } from 'lucide-react';
 
 const MOCK_APPTS = [
@@ -20,8 +17,7 @@ const TABS = ['All', 'Upcoming', 'Completed'];
 export function DoctorAppointmentsPage() {
   const [activeTab, setActiveTab] = useState('All');
   const navigate = useNavigate();
-  const { addToast } = useToast();
-  const [cancelId, setCancelId] = useState<string | null>(null);
+
 
   const filtered = MOCK_APPTS.filter(a => {
     if (activeTab === 'All') return true;

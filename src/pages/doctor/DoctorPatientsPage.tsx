@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { mockPatients } from '../../data/mockData';
 import { PageHeader } from '../../components/ui/PageHeader';
-import { Avatar, Badge, VerifiedBadge } from '../../components/ui/Avatar';
+import { Avatar, Badge } from '../../components/ui/Avatar';
 import { Modal } from '../../components/ui/Modal';
-import { Search, ChevronRight, FileText, Calendar, Clock, Phone, Mail, Heart, AlertTriangle, BookOpen } from 'lucide-react';
+import { Search, ChevronRight, FileText, Phone, Mail, BookOpen } from 'lucide-react';
 import { useToast } from '../../contexts/ToastContext';
 
 export function DoctorPatientsPage() {
@@ -118,7 +118,7 @@ export function DoctorPatientsPage() {
                 {selectedPatient.medications.length > 0 && (
                   <div>
                     <span className="text-xs text-slate-500">Medications:</span>
-                    <div className="mt-1 space-y-1">{selectedPatient.medications.map(m => <div key={m} className="text-xs text-slate-700">• {m}</div>)}</div>
+                    <div className="mt-1 space-y-1">{selectedPatient.medications.map(m => <div key={m.id} className="text-xs text-slate-700">• {m.name} {m.dosage} ({m.frequency})</div>)}</div>
                   </div>
                 )}
               </div>

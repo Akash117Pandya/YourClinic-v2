@@ -1,8 +1,7 @@
 import { useState, useRef } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
-import { Avatar } from '../../components/ui/Avatar';
-import { Save, Camera, User, Mail, Phone, Calendar, Shield, Heart } from 'lucide-react';
+import { Save, Camera, User, Shield, Heart } from 'lucide-react';
 
 export function ProfilePage() {
   const { user } = useAuth();

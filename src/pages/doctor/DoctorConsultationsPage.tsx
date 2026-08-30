@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useApp } from '../../contexts/AppContext';
-import { useAuth } from '../../contexts/AuthContext';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Badge } from '../../components/ui/Avatar';
 import { Modal } from '../../components/ui/Modal';
-import { Calendar, Clock, Video, FileText, ChevronRight, ArrowRight, Stethoscope } from 'lucide-react';
+import { Calendar, Clock, FileText, ChevronRight, ArrowRight, Stethoscope } from 'lucide-react';
 
 const TABS = ['Today', 'Upcoming', 'Completed', 'Cancelled'] as const;
 
