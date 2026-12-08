@@ -7,6 +7,7 @@ import {
   LayoutDashboard, Search, Calendar, FileText, MessageSquare, User, Users,
   Clock, LogOut, Sun, Moon, ChevronRight, Activity, Pill, Heart, Settings, Stethoscope,
 } from 'lucide-react';
+import { BrandLogo } from '../brand/BrandLogo';
 
 const patientLinks = [
   { to: '/patient/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard },
@@ -56,9 +57,8 @@ export function Sidebar({ open, onClose }: SidebarProps) {
       )}
 
       <aside className={`fixed top-0 left-0 bottom-0 w-[260px] bg-slate-900 flex flex-col z-50 transition-transform duration-300 ${open ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
-        <div className="flex items-center gap-3 px-5 py-5 border-b border-white/5">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-sm shadow-lg shadow-blue-500/20">YC</div>
-          <span className="font-display text-lg font-bold text-white tracking-tight">Your Clinic</span>
+        <div className="flex items-center px-5 py-5 border-b border-white/5">
+          <BrandLogo size={34} tone="dark" />
         </div>
 
         <nav className="flex-1 overflow-y-auto py-3 px-3">
@@ -97,7 +97,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
 
         <div className="px-3 pb-3 border-t border-white/5 pt-3">
           <div className="flex items-center gap-3 px-3 py-2.5">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white text-sm font-bold">{user?.initials}</div>
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#238273] to-[#07ADCB] flex items-center justify-center text-white text-sm font-bold">{user?.initials}</div>
             <div className="flex-1 min-w-0">
               <div className="text-sm font-semibold text-white truncate">{user?.name}</div>
               <div className="text-[0.65rem] text-white/40 uppercase tracking-wider">{user?.role}</div>

@@ -5,6 +5,9 @@ import { ToastProvider } from './contexts/ToastContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { AppLayout } from './components/layout/AppLayout';
 
+// Public
+import { HomePage } from './pages/public/HomePage';
+
 // Auth
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
@@ -39,15 +42,24 @@ import { DoctorConsultationPage } from './pages/doctor/DoctorConsultationPage';
 import { DoctorAvailabilityPage } from './pages/doctor/DoctorAvailabilityPage';
 import { DoctorProfilePage as DoctorDoctorProfilePage } from './pages/doctor/DoctorProfilePage';
 
+/**
+ * When the app is served from a sub-path (GitHub Pages project site), the
+ * router must strip that prefix, otherwise no route ever matches and the page
+ * renders blank. BASE_URL mirrors vite.config.ts `base` and ends with a slash,
+ * which BrowserRouter does not want, so it is trimmed here.
+ */
+const basename = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
 function AuthRoutes() {
   return (
     <Routes>
+      <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/patient/*" element={<AppLayout><PatientRoutes /></AppLayout>} />
       <Route path="/doctor/*" element={<AppLayout><DoctorRoutes /></AppLayout>} />
-      <Route path="*" element={<Navigate to="/login" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
@@ -95,7 +107,7 @@ function DoctorRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <AuthProvider>
         <ThemeProvider>
           <ToastProvider>

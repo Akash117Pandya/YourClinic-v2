@@ -2,7 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
-import { Eye, EyeOff, ArrowRight, ArrowLeft, Stethoscope, Upload, Clock } from 'lucide-react';
+import { Eye, EyeOff, ArrowRight, ArrowLeft, Upload, Clock } from 'lucide-react';
+import { BrandLogo } from '../../components/brand/BrandLogo';
 
 type Step = 'credentials' | 'role' | 'patient-form' | 'doctor-form';
 
@@ -236,8 +237,7 @@ export function RegisterPage() {
       <div className="auth-glass">
         <div className="auth-glass-panel">
           <div className="auth-glass-logo">
-            <div className="auth-glass-logo-icon"><Stethoscope size={24} /></div>
-            <div className="auth-glass-logo-text">Your Clinic</div>
+            <BrandLogo size={44} tone="dark" />
           </div>
 
           <div className="auth-glass-heading">

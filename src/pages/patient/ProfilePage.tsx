@@ -99,7 +99,7 @@ export function ProfilePage() {
           <div className="flex items-end gap-4">
             {/* Avatar - fully visible, no clipping */}
             <div className="relative flex-shrink-0">
-              <div className="w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] rounded-full border-4 border-white dark:border-[var(--bg-secondary)] shadow-lg overflow-hidden bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+              <div className="w-[100px] h-[100px] sm:w-[120px] sm:h-[120px] rounded-full border-4 border-white dark:border-[var(--bg-secondary)] shadow-lg overflow-hidden bg-gradient-to-br from-[#238273] to-[#07ADCB] flex items-center justify-center">
                 {profileImage ? (
                   <img src={profileImage} alt={`${user?.name} profile photo`} className="w-full h-full object-cover" />
                 ) : (

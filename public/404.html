@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YourCare360</title>
+    <script>
+      // GitHub Pages has no server rewrites, so any deep link (e.g.
+      // /YourClinic-v2/login) is served this 404 page. Remember where the
+      // visitor was going, bounce them to the app root and let the inline
+      // script in index.html put the path back before React starts.
+      (function () {
+        try {
+          sessionStorage.setItem(
+            'yc-gh-pages-redirect',
+            location.pathname + location.search + location.hash
+          );
+        } catch (e) {
+          /* storage blocked — fall back to the home page */
+        }
+        var firstSegment = location.pathname.split('/').filter(Boolean)[0];
+        location.replace(firstSegment ? '/' + firstSegment + '/' : '/');
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Stethoscope, ArrowRight, CheckCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle } from 'lucide-react';
+import { BrandLogo } from '../../components/brand/BrandLogo';
 
 export function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -47,8 +48,7 @@ export function ForgotPasswordPage() {
       <div className="auth-glass">
         <div className="auth-glass-panel">
           <div className="auth-glass-logo">
-            <div className="auth-glass-logo-icon"><Stethoscope size={24} /></div>
-            <div className="auth-glass-logo-text">Your Clinic</div>
+            <BrandLogo size={44} tone="dark" />
           </div>
 
           {!sent ? (

@@ -4,7 +4,25 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>your-clinic</title>
+    <meta name="theme-color" content="#238273" />
+    <meta name="apple-mobile-web-app-title" content="YourCare360" />
+    <meta name="description" content="YourCare360 connects patients with doctors for appointments, video and in-person consultations, and medical records in one place." />
+    <title>YourCare360</title>
+    <script>
+      // Completes the GitHub Pages fallback started in 404.html: restore the
+      // deep link the visitor asked for before react-router reads the URL.
+      (function () {
+        try {
+          var target = sessionStorage.getItem('yc-gh-pages-redirect');
+          if (target) {
+            sessionStorage.removeItem('yc-gh-pages-redirect');
+            window.history.replaceState(null, '', target);
+          }
+        } catch (e) {
+          /* storage blocked — stay on the home page */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -235,3 +235,58 @@ html, body {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* ═══════════════════════════════════════════════════════════
+   PUBLIC HOMEPAGE — OCEAN TEAL BRAND
+   Scoped to .pub so the authenticated app is untouched.
+   ═══════════════════════════════════════════════════════════ */
+html { scroll-behavior: smooth; }
+
+.pub {
+  --pub-charcoal: #2A2C34;
+  --pub-ink: #1F2128;
+  --pub-ice: #C8DAEA;
+  --pub-ice-50: #F2F7FB;
+  --pub-ice-100: #E4EFF7;
+  --pub-cyan: #07ADCB;
+  --pub-cyan-dark: #058FA8;
+  --pub-teal: #238273;
+  --pub-teal-dark: #1B6B5E;
+  --pub-muted: #5B6472;
+  --pub-line: #E2EAF1;
+  --pub-bg: #FAFCFD;
+  background-color: var(--pub-bg);
+  color: var(--pub-charcoal);
+}
+
+/* Beat the app's dark-mode overrides so the public page stays light. */
+.pub .pub-header { background-color: rgba(255, 255, 255, 0.9) !important; border-color: var(--pub-line) !important; }
+.pub .pub-main { background-color: transparent !important; }
+.pub .pub-footer { background-color: var(--pub-charcoal) !important; }
+
+.pub-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -0.025em; }
+.pub-anchor { scroll-margin-top: 92px; }
+
+.pub-hero-glow {
+  background-image:
+    radial-gradient(680px 420px at 82% 4%, rgba(7, 173, 203, 0.13), transparent 70%),
+    radial-gradient(540px 380px at 6% 86%, rgba(35, 130, 115, 0.11), transparent 72%);
+}
+.pub-shadow { box-shadow: 0 1px 2px rgba(42, 44, 52, 0.05), 0 14px 34px -18px rgba(42, 44, 52, 0.22); }
+.pub-shadow-lg { box-shadow: 0 2px 4px rgba(42, 44, 52, 0.04), 0 28px 64px -30px rgba(42, 44, 52, 0.32); }
+
+.pub-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1); }
+.pub-reveal.is-in { opacity: 1; transform: none; }
+.pub-hero-in { animation: pubHeroIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes pubHeroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.pub-faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.pub-faq-panel[data-open='true'] { grid-template-rows: 1fr; }
+.pub-faq-panel > div { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pub-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .pub-hero-in { animation: none !important; }
+  .pub-faq-panel { transition: none !important; }
+}

@@ -42,7 +42,7 @@ export function DoctorImage({ src, initials, name, size = 'md', className = '' }
   const displayInitials = initials || (name ? name.split(' ').filter(n => n.length > 0).map(n => n[0]).join('').substring(0, 2).toUpperCase() : 'DR');
   
   return (
-    <div className={`relative rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold shadow-lg flex-shrink-0 ${sizeMap[size]} ${className}`}>
+    <div className={`relative rounded-full bg-gradient-to-br from-[#238273] to-[#07ADCB] flex items-center justify-center text-white font-bold shadow-lg flex-shrink-0 ${sizeMap[size]} ${className}`}>
       {showImage ? (
         <img
           src={imageSrc}

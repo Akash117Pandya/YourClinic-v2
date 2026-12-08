@@ -38,7 +38,7 @@ export function Header({ onToggleSidebar, sidebarOpen }: HeaderProps) {
           <Bell size={20} />
           <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-red-500 border-2 border-white dark:border-[var(--bg-secondary)] animate-pulse" />
         </button>
-        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white text-sm font-bold cursor-pointer hover:scale-110 transition-transform">
+        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#238273] to-[#07ADCB] flex items-center justify-center text-white text-sm font-bold cursor-pointer hover:scale-110 transition-transform">
           {user?.initials}
         </div>
       </div>

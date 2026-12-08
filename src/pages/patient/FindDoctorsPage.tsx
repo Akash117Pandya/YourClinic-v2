@@ -1,5 +1,5 @@
-import { useState, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useMemo, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { mockDoctors } from '../../data/mockData';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { DoctorImage } from '../../components/ui/DoctorImage';
@@ -9,9 +9,22 @@ import { Search, Star, MapPin } from 'lucide-react';
 const specialties = ['All', 'Cardiology', 'Orthopedics', 'Dermatology', 'General Medicine', 'Neurology', 'Pediatrics'];
 
 export function FindDoctorsPage() {
-  const [search, setSearch] = useState('');
-  const [activeSpecialty, setActiveSpecialty] = useState('All');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [search, setSearch] = useState(() => searchParams.get('q') ?? '');
+  const [activeSpecialty, setActiveSpecialty] = useState(() => {
+    const requested = searchParams.get('specialty');
+    return requested && specialties.includes(requested) ? requested : 'All';
+  });
   const navigate = useNavigate();
+
+  // Keep ?q= and ?specialty= in the URL so the directory is linkable
+  // from the public homepage search and specialty cards.
+  useEffect(() => {
+    const next = new URLSearchParams();
+    if (search) next.set('q', search);
+    if (activeSpecialty !== 'All') next.set('specialty', activeSpecialty);
+    setSearchParams(next, { replace: true });
+  }, [search, activeSpecialty, setSearchParams]);
 
   const filtered = useMemo(() => {
     return mockDoctors.filter(d => {
