@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="YourCare360">
+  <defs>
+    <linearGradient id="yc-favicon" x1="10" y1="6" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#238273"/>
+      <stop offset="1" stop-color="#07ADCB"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#yc-favicon)"/>
+  <path d="M32 49.5C32 49.5 15.5 39.8 15.5 28.4C15.5 22.3 20.2 17.9 25.6 17.9C29.1 17.9 31.1 19.7 32 21.4C32.9 19.7 34.9 17.9 38.4 17.9C43.8 17.9 48.5 22.3 48.5 28.4C48.5 39.8 32 49.5 32 49.5Z" fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linejoin="round"/>
+  <path d="M21 31.2H26.6L29.2 25.4L33.4 38.2L35.9 31.2H43" fill="none" stroke="#CDE7F0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
